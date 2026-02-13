@@ -83,51 +83,55 @@ export default async function Home() {
   return (
     <main className="relative z-10">
       <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-16 px-6 pb-20 pt-16 sm:px-10">
-        <section className="relative grid gap-8">
-          <div className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-sage/80">
-            <span className="h-px w-10 bg-sage/60" />
-            Signal Boost
+        <section className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="space-y-8">
+            <div className="inline-flex items-center gap-4 text-xs uppercase tracking-[0.35em] text-gold/80">
+              <span className="h-px w-12 bg-gold/40" />
+              Signal in the Quiet
+            </div>
+            <div className="space-y-6">
+              <h1 className="text-4xl font-semibold tracking-[0.16em] text-warm sm:text-6xl">DJ AUX</h1>
+              <p className="max-w-xl text-sm text-warm/70 sm:text-base">
+                Warm, precise mixes built for late-night rooms. A modern DJ studio with tea house calm.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <a href={YT_PROFILE} className="zen-button" target="_blank" rel="noreferrer">
+                Watch on YouTube
+              </a>
+              <a href="#videos" className="zen-button-secondary">
+                Recent uploads
+              </a>
+            </div>
           </div>
-          <div className="space-y-6">
-            <h1 className="glitch text-4xl font-semibold tracking-tight text-white sm:text-6xl" data-text="DJ AUX">
-              DJ AUX
-            </h1>
-            <p className="typewriter max-w-xl text-sm text-slate-300 sm:text-base">
-              Tech-forward mixes, live edits, and underground energy transmitted straight from the grid.
-            </p>
+          <div className="shoji-panel rounded-3xl p-6">
+            <div className="space-y-5 rounded-2xl border border-gold/10 bg-charcoal/60 p-6">
+              <span className="text-xs uppercase tracking-[0.3em] text-gold/70">Now Spinning</span>
+              <p className="text-lg text-warm">Broadcasting from the AUX studio.</p>
+              <div className="flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-warm/60">
+                <span className="h-2 w-2 rounded-full bg-clay" />
+                Online
+              </div>
+              <div className="zen-divider" />
+              <p className="text-xs uppercase tracking-[0.26em] text-warm/60">Minimal cuts, maximal warmth.</p>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href={YT_PROFILE}
-              className="glow-button"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Watch on YouTube
-            </a>
-            <a href="#videos" className="ghost-button">
-              Recent uploads
-            </a>
-          </div>
-          <div className="hero-radiance" aria-hidden="true" />
-          <div className="hero-glow" aria-hidden="true" />
-          <div className="palm-frond" aria-hidden="true" />
         </section>
 
-        <section id="videos" className="space-y-8">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-semibold tracking-wide text-white">Recent Videos</h2>
-            <span className="text-xs uppercase tracking-[0.2em] text-slate-400">Latest 6 drops</span>
+        <div className="zen-divider" aria-hidden="true" />
+
+        <section id="videos" className="space-y-8 rounded-3xl bg-cream px-6 py-10 text-charcoal shadow-zen sm:px-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-semibold tracking-[0.12em] text-charcoal">Recent Videos</h2>
+              <div className="h-px w-16 bg-umber/40" />
+            </div>
+            <span className="text-xs uppercase tracking-[0.3em] text-umber/80">Latest 6 drops</span>
           </div>
           {videos.length === 0 ? (
-            <div className="glow-card flex flex-col items-start gap-3 p-6 text-sm text-slate-300">
+            <div className="flex flex-col items-start gap-3 rounded-2xl border border-umber/20 bg-white/70 p-6 text-sm text-umber">
               <p>Feed offline. Tap through to YouTube for the latest DJ Aux uploads.</p>
-              <a
-                href={YT_PROFILE}
-                className="ghost-button"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={YT_PROFILE} className="zen-button-secondary" target="_blank" rel="noreferrer">
                 Open channel
               </a>
             </div>
@@ -139,7 +143,7 @@ export default async function Home() {
                   href={video.link || `${YT_PROFILE}/videos`}
                   target="_blank"
                   rel="noreferrer"
-                  className="glow-card group flex h-full flex-col overflow-hidden"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-umber/20 bg-white/80 shadow-lift transition hover:-translate-y-1"
                 >
                   <div className="relative aspect-video w-full overflow-hidden">
                     <Image
@@ -149,11 +153,11 @@ export default async function Home() {
                       className="object-cover transition duration-500 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent" />
                   </div>
                   <div className="flex flex-1 flex-col gap-3 p-4">
-                    <p className="text-sm font-semibold text-white">{video.title}</p>
-                    <div className="mt-auto flex items-center justify-between text-xs uppercase tracking-[0.2em] text-slate-400">
+                    <p className="text-sm font-semibold text-charcoal">{video.title}</p>
+                    <div className="mt-auto flex items-center justify-between text-xs uppercase tracking-[0.2em] text-umber/80">
                       <span>DJ Aux</span>
                       <span>{formatDate(video.published)}</span>
                     </div>
@@ -164,46 +168,53 @@ export default async function Home() {
           )}
         </section>
 
-        <section id="about" className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="space-y-4">
-            <h2 className="text-2xl font-semibold text-white">About DJ Aux</h2>
-            <p className="text-sm text-slate-300">
-              DJ Aux blends futuristic club pressure with clean precision. Expect analog grit, laser-sharp
-              transitions, and sets engineered for late-night systems. Everything here is optimized for
-              momentum: no filler, all signal.
+        <section id="about" className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="space-y-5">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-semibold tracking-[0.12em] text-warm">About DJ Aux</h2>
+              <div className="h-px w-20 bg-gold/40" />
+            </div>
+            <p className="text-sm text-warm/70">
+              DJ Aux blends modern club pressure with calm precision. Expect analog warmth, clean transitions,
+              and sets engineered for late-night systems. Everything here is deliberate: no filler, all signal.
             </p>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-warm/70">
               Bookings, collaborations, and remix requests are routed through the channel. New mixes and
-              visuals drop weekly—stay connected for the next transmission.
+              visuals drop weekly. Stay connected for the next transmission.
             </p>
           </div>
-          <div className="glow-card flex flex-col gap-4 p-6 text-sm text-slate-300">
-            <span className="text-xs uppercase tracking-[0.2em] text-sage/70">Live Status</span>
-            <p className="text-lg text-white">Broadcasting from the AUX grid.</p>
-            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-slate-400">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-glow" />
-              Online
+          <div className="zen-card flex flex-col gap-4 p-6 text-sm text-warm/70">
+            <span className="text-xs uppercase tracking-[0.3em] text-gold/70">Studio Notes</span>
+            <p className="text-lg text-warm">Minimal house, warm breaks, and modern edits.</p>
+            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-warm/60">
+              <span className="h-px w-10 bg-gold/40" />
+              Kyoto calm, club-ready
             </div>
           </div>
         </section>
       </div>
 
-      <footer className="border-t border-white/10 bg-black/40">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 text-xs uppercase tracking-[0.2em] text-slate-400 sm:flex-row sm:px-10">
+      <footer className="border-t border-gold/15 bg-charcoal/80">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 text-xs uppercase tracking-[0.25em] text-warm/60 sm:flex-row sm:px-10">
           <span>© 2026 DJ Aux</span>
           <div className="flex flex-wrap items-center gap-6">
-            <a href={YT_PROFILE} className="hover:text-white" target="_blank" rel="noreferrer">
+            <a href={YT_PROFILE} className="transition hover:text-warm" target="_blank" rel="noreferrer">
               YouTube
             </a>
             <a
               href={`${YT_PROFILE}?sub_confirmation=1`}
-              className="hover:text-white"
+              className="transition hover:text-warm"
               target="_blank"
               rel="noreferrer"
             >
               Subscribe
             </a>
-            <a href={`${YT_PROFILE}/community`} className="hover:text-white" target="_blank" rel="noreferrer">
+            <a
+              href={`${YT_PROFILE}/community`}
+              className="transition hover:text-warm"
+              target="_blank"
+              rel="noreferrer"
+            >
               Community
             </a>
           </div>

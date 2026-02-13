@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "DJ Aux — Signal in the Noise",
@@ -17,9 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${jetbrains.className} bg-base text-slate-100 antialiased`}>
-        <div className="grid-overlay" aria-hidden="true" />
-        <div className="scanlines" aria-hidden="true" />
+      <body className={`${inter.className} bg-charcoal text-warm antialiased`}>
         {children}
       </body>
     </html>
