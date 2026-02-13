@@ -5,16 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        charcoal: "#1a1816",
-        cream: "#f5f2ed",
-        gold: "#c4a77d",
-        umber: "#8b7355",
-        clay: "#d4a574",
-        warm: "#e8e4df"
+        background: "#0a0a0a",
+        primary: "#f5d547",
+        green: "#1a5d1a",
+        red: "#c41e3a",
+        cream: "#f5f0e1",
+        blue: "#1e3a5f"
       },
       boxShadow: {
-        zen: "0 16px 40px rgba(26, 24, 22, 0.25)",
-        lift: "0 10px 24px rgba(26, 24, 22, 0.18)"
+        zen: "0 16px 40px rgba(10, 10, 10, 0.35)",
+        lift: "0 10px 24px rgba(10, 10, 10, 0.25)"
       },
       keyframes: {
         float: {
