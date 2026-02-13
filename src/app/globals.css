@@ -38,55 +38,89 @@ body {
   animation: scan 8s linear infinite;
 }
 
+.hero-radiance {
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 520px;
+  height: 520px;
+  background: repeating-conic-gradient(
+    from 210deg,
+    rgba(143, 188, 143, 0.18) 0deg,
+    rgba(143, 188, 143, 0.18) 6deg,
+    rgba(10, 10, 10, 0) 6deg,
+    rgba(10, 10, 10, 0) 18deg
+  );
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85), transparent 65%);
+  filter: blur(0.5px);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: -2;
+}
+
 .hero-glow {
   position: absolute;
   right: 10%;
   top: 20%;
   width: 280px;
   height: 280px;
-  background: radial-gradient(circle, rgba(57, 255, 180, 0.18), transparent 70%);
+  background: radial-gradient(circle, rgba(45, 90, 39, 0.28), transparent 70%);
   filter: blur(10px);
   opacity: 0.9;
   pointer-events: none;
   z-index: -1;
 }
 
+.palm-frond {
+  position: absolute;
+  left: -8%;
+  bottom: -10%;
+  width: 380px;
+  height: 380px;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: -2;
+  background-image: url("data:image/svg+xml,%3Csvg width='420' height='420' viewBox='0 0 420 420' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%238fbc8f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M90 330C140 260 210 220 330 170'/%3E%3Cpath d='M70 300C140 240 220 210 320 120'/%3E%3Cpath d='M110 350C170 290 250 250 350 210'/%3E%3Cpath d='M130 370C200 320 280 290 360 260'/%3E%3Cpath d='M90 330C70 280 60 230 65 160'/%3E%3Cpath d='M90 330C120 300 150 270 190 210'/%3E%3Cpath d='M90 330C120 340 150 350 210 360'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: rotate(-12deg);
+}
+
 .glow-button {
-  @apply rounded-full border border-glow/60 bg-glow/10 px-6 py-3 text-xs uppercase tracking-[0.3em] text-glow transition;
-  box-shadow: 0 0 28px rgba(57, 255, 180, 0.25);
+  @apply rounded-full border border-palm/70 bg-palm/20 px-6 py-3 text-xs uppercase tracking-[0.3em] text-sand transition;
+  box-shadow: 0 0 28px rgba(45, 90, 39, 0.35);
 }
 
 .glow-button:hover {
-  box-shadow: 0 0 36px rgba(57, 255, 180, 0.45);
+  box-shadow: 0 0 38px rgba(143, 188, 143, 0.45);
   transform: translateY(-1px);
 }
 
 .ghost-button {
-  @apply rounded-full border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.3em] text-slate-200 transition;
+  @apply rounded-full border border-sage/40 px-6 py-3 text-xs uppercase tracking-[0.3em] text-sage transition;
 }
 
 .ghost-button:hover {
-  border-color: rgba(107, 231, 255, 0.6);
-  color: white;
-  box-shadow: 0 0 24px rgba(107, 231, 255, 0.2);
+  border-color: rgba(143, 188, 143, 0.7);
+  color: #f5f5dc;
+  box-shadow: 0 0 24px rgba(143, 188, 143, 0.25);
 }
 
 .glow-card {
   @apply rounded-2xl border border-white/10 bg-black/60 backdrop-blur;
-  box-shadow: 0 0 25px rgba(57, 255, 180, 0.08);
+  box-shadow: 0 0 25px rgba(45, 90, 39, 0.12);
   transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
 .glow-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 0 35px rgba(107, 231, 255, 0.18);
-  border-color: rgba(107, 231, 255, 0.4);
+  box-shadow: 0 0 35px rgba(143, 188, 143, 0.2);
+  border-color: rgba(143, 188, 143, 0.4);
 }
 
 .glitch {
   position: relative;
   display: inline-block;
-  text-shadow: 0 0 18px rgba(107, 231, 255, 0.35);
+  text-shadow: 0 0 18px rgba(143, 188, 143, 0.35);
 }
 
 .glitch::before,
@@ -101,12 +135,12 @@ body {
 }
 
 .glitch::before {
-  color: rgba(107, 231, 255, 0.7);
+  color: rgba(143, 188, 143, 0.7);
   transform: translateX(2px);
 }
 
 .glitch::after {
-  color: rgba(255, 95, 109, 0.7);
+  color: rgba(45, 90, 39, 0.7);
   transform: translateX(-2px);
 }
 
@@ -145,7 +179,7 @@ body {
   position: relative;
   overflow: hidden;
   white-space: nowrap;
-  border-right: 2px solid rgba(107, 231, 255, 0.7);
+  border-right: 2px solid rgba(143, 188, 143, 0.7);
   width: 0;
   animation: typing 3.5s steps(60, end) 0.4s forwards, blink 0.8s step-end infinite;
 }

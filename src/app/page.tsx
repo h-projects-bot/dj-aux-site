@@ -84,8 +84,8 @@ export default async function Home() {
     <main className="relative z-10">
       <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-16 px-6 pb-20 pt-16 sm:px-10">
         <section className="relative grid gap-8">
-          <div className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-neon/80">
-            <span className="h-px w-10 bg-neon/60" />
+          <div className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-sage/80">
+            <span className="h-px w-10 bg-sage/60" />
             Signal Boost
           </div>
           <div className="space-y-6">
@@ -109,7 +109,9 @@ export default async function Home() {
               Recent uploads
             </a>
           </div>
+          <div className="hero-radiance" aria-hidden="true" />
           <div className="hero-glow" aria-hidden="true" />
+          <div className="palm-frond" aria-hidden="true" />
         </section>
 
         <section id="videos" className="space-y-8">
@@ -176,7 +178,7 @@ export default async function Home() {
             </p>
           </div>
           <div className="glow-card flex flex-col gap-4 p-6 text-sm text-slate-300">
-            <span className="text-xs uppercase tracking-[0.2em] text-neon/70">Live Status</span>
+            <span className="text-xs uppercase tracking-[0.2em] text-sage/70">Live Status</span>
             <p className="text-lg text-white">Broadcasting from the AUX grid.</p>
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-slate-400">
               <span className="h-2 w-2 animate-pulse rounded-full bg-glow" />

@@ -6,13 +6,14 @@ const config: Config = {
     extend: {
       colors: {
         base: "#0a0a0a",
-        glow: "#39ffb4",
-        neon: "#6be7ff",
-        ember: "#ff5f6d"
+        palm: "#2d5a27",
+        sage: "#8fbc8f",
+        sand: "#f5f5dc",
+        glow: "#8fbc8f"
       },
       boxShadow: {
-        glow: "0 0 24px rgba(57, 255, 180, 0.35)",
-        neon: "0 0 28px rgba(107, 231, 255, 0.35)"
+        glow: "0 0 24px rgba(143, 188, 143, 0.35)",
+        neon: "0 0 28px rgba(45, 90, 39, 0.35)"
       },
       keyframes: {
         scan: {
